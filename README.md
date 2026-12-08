@@ -7,11 +7,9 @@ HUD PIT, veteran PIT, and Housing Inventory Count (HIC) data are cleaned, audite
 ## Workflow
 
 ```mermaid
-flowchart TD
-    A["HUD PIT, veteran PIT, and HIC workbooks"] --> B["Clean data and align CoC reporting units in Stata"]
-    B --> C["Audit and merge into a CoC-year panel"]
-    C --> D["Add ACS measures and geographic crosswalks (planned)"]
-    D --> E["Analysis and interactive R Shiny map (planned)"]
+flowchart LR
+    A["Clean homelessness<br/>data in Stata"] --> B["Match ACS data<br/>to CoCs and merge<br/>(planned)"]
+    B --> C["Analysis + R Shiny<br/>(planned)"]
 ```
 
 ## Data download and releases
@@ -21,8 +19,6 @@ Download the attached `National-Homelessness-data-v*.zip` from [GitHub Releases]
 Extract the archive into the project root so `data/` sits alongside `do/`. Keep the folder structure and filenames unchanged, then set the path globals in the cleaning do-file.
 
 Both `data/` and the versioned data ZIPs are ignored by Git. Cloning the repository or downloading GitHub's automatic **Source code (zip)** does not include the data; download the attached data ZIP separately.
-
-To share updated data, keep the new versioned ZIP in the project root, push any committed code changes, then open **Releases → Draft a new release**, choose a new version tag on `main`, attach the ZIP, and publish. Each attachment must be [under 2 GiB](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases). Code-only pushes do not require a new data ZIP.
 
 ## Data management
 
@@ -41,8 +37,4 @@ To share updated data, keep the new versioned ZIP in the project root, push any 
 └── README.md
 ```
 
-Keep source workbooks in `data/raw/` unchanged. Generated files can be rebuilt in `data/temp/`; the current merged panel is `PIT_HIC_merged_wide.dta`. Use `data/clean/` for finalized analytical datasets.
-
-Set the path globals in the cleaning do-file and run the complete sections; tested in Stata 19. See [HUD's source data](https://www.huduser.gov/portal/datasets/ahar.html) and the [cleaning methods, decisions, and limitations](<data materials/Data Cleaning Guide.docx>).
-
-The analytical key is `CoCNumber` and `year`. Missing observations are retained; geographic and definition changes still matter for comparisons over time.
+See [HUD's source data](https://www.huduser.gov/portal/datasets/ahar.html) and the [cleaning methods, decisions, and limitations](<data materials/Data Cleaning Guide.docx>).
