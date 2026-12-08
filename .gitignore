@@ -1,2 +1,5 @@
 # Keep source data and generated datasets local.
 /data/
+
+# Upload data archives as GitHub Release attachments.
+/National-Homelessness-data-*.zip
