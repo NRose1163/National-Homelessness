@@ -7,7 +7,11 @@ HUD PIT, veteran PIT, and Housing Inventory Count (HIC) data are cleaned, audite
 ## Workflow
 
 ```mermaid
-flowchart LR
+---
+config:
+  htmlLabels: false
+---
+flowchart TD
     A["Clean homelessness<br/>data in Stata"] --> B["Match ACS data<br/>to CoCs and merge<br/>(planned)"]
     B --> C["Analysis + R Shiny<br/>(planned)"]
 ```
